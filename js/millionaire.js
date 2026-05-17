@@ -120,28 +120,53 @@ var MillionaireModel = function(data) {
  	// Executes the proceedure of a correct answer guess, moving
  	// the player to the next level (or winning the game if all
  	// levels have been completed)
- 	self.rightAnswer = function(elm) {
- 		$("#" + elm).slideUp('slow', function() {
- 			startSound('rightsound', false);
- 			$("#" + elm).css('background', 'green').slideDown('slow', function() {
- 				self.money($(".active").data('amt'));
- 				if(self.level() + 1 > 15) {
-	 				$("#game").fadeOut('slow', function() {
-	 					$("#game-over").html('You Win!');
-	 					$("#game-over").fadeIn('slow');
-	 				});
- 				} else {
- 					self.level(self.level() + 1);
- 					$("#" + elm).css('background', 'none');
-			 		$("#answer-one").show();
-			 		$("#answer-two").show();
-			 		$("#answer-three").show();
-			 		$("#answer-four").show();
-			 		self.transitioning = false;
- 				}
- 			});
- 		});
- 	}
+	 self.rightAnswer = function(elm) {
+	    $("#" + elm).slideUp('slow', function() {
+	        startSound('rightsound', false);
+	        $("#" + elm).css('background', 'green').slideDown('slow', function() {
+	            if(self.level() + 1 > 15) {
+	                self.money($("#" + elm).closest('#answer-box').find('.active').data('amt'));
+	                $("#game").fadeOut('slow', function() {
+	                    $("#game-over").html('You Win!');
+	                    $("#game-over").fadeIn('slow');
+	                });
+	            } else {
+	                // Update money BEFORE incrementing level
+	                var currentAmt = $("li[data-lvl='" + self.level() + "']").data('amt');
+	                self.money(currentAmt);
+
+	                self.level(self.level() + 1);
+
+	                // Reset answer styles and visibility
+	                $(".answer").css('background', '').show();
+
+	                self.transitioning = false;
+	            }
+	        });
+	    });
+	}
+ 	// self.rightAnswer = function(elm) {
+ 	// 	$("#" + elm).slideUp('slow', function() {
+ 	// 		startSound('rightsound', false);
+ 	// 		$("#" + elm).css('background', 'green').slideDown('slow', function() {
+ 	// 			self.money($(".active").data('amt'));
+ 	// 			if(self.level() + 1 > 15) {
+	//  				$("#game").fadeOut('slow', function() {
+	//  					$("#game-over").html('You Win!');
+	//  					$("#game-over").fadeIn('slow');
+	//  				});
+ 	// 			} else {
+ 	// 				self.level(self.level() + 1);
+ 	// 				$("#" + elm).css('background', 'none');
+	// 		 		$("#answer-one").show();
+	// 		 		$("#answer-two").show();
+	// 		 		$("#answer-three").show();
+	// 		 		$("#answer-four").show();
+	// 		 		self.transitioning = false;
+ 	// 			}
+ 	// 		});
+ 	// 	});
+ 	// }
 
  	// Executes the proceedure of guessing incorrectly, losing the game.
  	self.wrongAnswer = function(elm) {
