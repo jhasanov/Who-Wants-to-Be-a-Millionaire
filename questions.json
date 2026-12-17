@@ -271,7 +271,7 @@
         },
         {
           "question": "Which buffer replacement policy evicts the page that has not been used for the longest time?",
-          "content": ["FIFO", "LRU", "MRU", "Random"],
+          "content": ["FIFO", "LRU", "MRU", "LIFO"],
           "correct": 1
         },
         {
@@ -280,8 +280,8 @@
           "correct": 0
         },
         {
-          "question": "Which hashing scheme uses a directory that doubles in size when a bucket overflows?",
-          "content": ["Static hashing", "Linear probing", "Extendible hashing", "Open addressing"],
+          "question": "Which hashing scheme uses two hash functions and, on a collision, evicts the existing key to its alternate location?",
+          "content": ["Extendible hashing", "Linear probing", "Cuckoo hashing", "Chained hashing"],
           "correct": 2
         },
         {
@@ -305,14 +305,14 @@
           "correct": 2
         },
         {
-          "question": "In Two-Phase Commit what happens to a participant that voted YES if the coordinator fails before sending the decision?",
-          "content": ["It is blocked", "It aborts", "It commits", "It becomes the coordinator"],
-          "correct": 0
+          "question": "Which operation reduces network traffic in a distributed join by shipping only the join-attribute values to the other site first?",
+          "content": ["Cartesian product", "Semijoin", "Union", "Full outer join"],
+          "correct": 1
         },
         {
-          "question": "What is the correct order of the phases in ARIES crash recovery?",
-          "content": ["Redo, Analysis, Undo", "Analysis, Redo, Undo", "Undo, Redo, Analysis", "Analysis, Undo, Redo"],
-          "correct": 1
+          "question": "In ARIES which redo-only log record is written while rolling back an update and is never undone itself?",
+          "content": ["Update record", "End record", "Checkpoint record", "Compensation Log Record"],
+          "correct": 3
         }
       ]
     }
