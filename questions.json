@@ -236,6 +236,85 @@
           "correct": 1
         }
       ]
+    },
+    {
+      "questions": [
+        {
+          "question": "Which SQL command is used to add new rows to a table?",
+          "content": ["UPDATE", "ALTER", "INSERT", "APPEND"],
+          "correct": 2
+        },
+        {
+          "question": "What uniquely identifies each tuple in a relation?",
+          "content": ["Primary key", "Foreign key", "CHECK constraint", "Default value"],
+          "correct": 0
+        },
+        {
+          "question": "Which relational algebra operation selects a subset of columns (attributes)?",
+          "content": ["Selection", "Projection", "Union", "Difference"],
+          "correct": 1
+        },
+        {
+          "question": "Which SQL clause filters groups after aggregation?",
+          "content": ["WHERE", "ORDER BY", "HAVING", "LIMIT"],
+          "correct": 2
+        },
+        {
+          "question": "In a (Chen notation) E-R diagram what does a diamond represent?",
+          "content": ["Entity", "Attribute", "Relationship", "Primary key"],
+          "correct": 2
+        },
+        {
+          "question": "Which database object is a virtual table defined by a stored query?",
+          "content": ["Index", "Sequence", "Trigger", "View"],
+          "correct": 3
+        },
+        {
+          "question": "Which buffer replacement policy evicts the page that has not been used for the longest time?",
+          "content": ["FIFO", "LRU", "MRU", "Random"],
+          "correct": 1
+        },
+        {
+          "question": "Which PostgreSQL command executes a query and shows its plan with actual run times?",
+          "content": ["EXPLAIN ANALYZE", "SHOW PLAN", "DESCRIBE", "VACUUM ANALYZE"],
+          "correct": 0
+        },
+        {
+          "question": "Which hashing scheme uses a directory that doubles in size when a bucket overflows?",
+          "content": ["Static hashing", "Linear probing", "Extendible hashing", "Open addressing"],
+          "correct": 2
+        },
+        {
+          "question": "Which optimization heuristic applies filtering conditions as early as possible in the query plan?",
+          "content": ["Join reordering", "Materialization", "Pipelining", "Selection pushdown"],
+          "correct": 3
+        },
+        {
+          "question": "A schedule is conflict serializable if and only if its precedence graph is...",
+          "content": ["Connected", "Acyclic", "Complete", "Bipartite"],
+          "correct": 1
+        },
+        {
+          "question": "What is the worst-case number of block transfers for a block nested-loop join of R (b_r blocks, outer) and S (b_s blocks)?",
+          "content": ["b_r * b_s + b_r", "n_r * b_s + b_r", "b_r + b_s", "2 * (b_r + b_s)"],
+          "correct": 0
+        },
+        {
+          "question": "In multiple-granularity locking which mode lets a transaction read a whole subtree while exclusively locking some nodes below?",
+          "content": ["IS", "IX", "SIX", "S"],
+          "correct": 2
+        },
+        {
+          "question": "In Two-Phase Commit what happens to a participant that voted YES if the coordinator fails before sending the decision?",
+          "content": ["It is blocked", "It aborts", "It commits", "It becomes the coordinator"],
+          "correct": 0
+        },
+        {
+          "question": "What is the correct order of the phases in ARIES crash recovery?",
+          "content": ["Redo, Analysis, Undo", "Analysis, Redo, Undo", "Undo, Redo, Analysis", "Analysis, Undo, Redo"],
+          "correct": 1
+        }
+      ]
     }
   ]
 }
